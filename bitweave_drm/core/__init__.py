@@ -1,0 +1,1 @@
+"""BitWeave DRM Core Package."""

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bitweave-drm"
+version = "0.1.0"
+description = "Self-Describing Bitwise Rule Matrix with Adaptive Memory"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Antigravity Agent Team"}
+]
+keywords = ["bitwise", "rule-matrix", "adaptive-memory", "json-schema", "primitives"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0"
+]
+
+[project.scripts]
+bitweave = "demo_cli:main"
+bitweave-map = "demo_cli_file_mapper:main"
+bitweave-stego = "demo_cli_stego:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

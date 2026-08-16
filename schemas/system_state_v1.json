@@ -1,0 +1,14 @@
+{
+  "schema_id": "system_state_v1",
+  "width": 32,
+  "fields": [
+    {"name": "phase",     "offset": 0,  "width": 8,   "values": {"0": "idle", "1": "run", "2": "halt"}},
+    {"name": "priority",  "offset": 8,  "width": 4,   "min_val": 1, "max_val": 15},
+    {"name": "flags",     "offset": 12, "width": 6,   "values": {"0": "none", "1": "exp", "2": "prot"}},
+    {"name": "counter",   "offset": 18, "width": 14,  "min_val": 0}
+  ],
+  "rule_bindings": [
+    {"rule_id": "expand_phase", "matches_field": "phase", "expected_value": 1},
+    {"rule_id": "protect_counter", "matches_field": "counter", "max_safe": 8000}
+  ]
+}
